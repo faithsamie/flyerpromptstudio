@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Provider</title>
+<meta name="claude:search" content="Production bible for a 30-episode vertical drama web series about a rich husband with a secret second family and four women in his life. Opens on the series poster, then a clickable web of how every character is connected, character sheets with reference photos, wardrobe, age and continuity rules, locations, all 30 episode titles, the finished scripts, and the teaser and Episode 1 draft videos. Dark, cinematic series-bible look, like a studio pitch book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#120c0a;--panel:#1c1411;--panel2:#261b17;--line:#3a2a24;--ink:#f3ebe1;--mute:#b4a397;--rust:#c65a32;--rust2:#e08a62;--red:#ef3b3f;--navy:#22324f;--sky:#8fc4ea;--teal:#5fb3a6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,"Times New Roman",serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:clamp(26px,3vw,36px)}
+h4{margin:0 0 6px;font-size:15px;color:var(--rust2)}
+p{margin:0 0 .8em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+nav.top .brand{font-family:Cinzel,serif;font-weight:700;font-size:18px;white-space:nowrap;text-decoration:none}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav.top .links a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--mute)}
+nav.top .links a:hover,nav.top .links a:focus-visible{color:var(--ink);background:var(--panel2);outline:none}
+@media(max-width:600px){nav.top .brand{display:none}nav.top .links{margin-left:0}}
+.hero{background:radial-gradient(ellipse at 75% 40%,#3b1a10 0%,var(--bg) 65%)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+@media(max-width:820px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+.pre{font-size:15px;color:var(--mute);margin:0 0 14px}
+.hero h1{font-size:clamp(48px,8vw,104px);letter-spacing:.01em}
+.tag{font-family:Cinzel,serif;font-size:clamp(18px,2vw,22px);color:var(--rust2);margin:16px 0 22px;max-width:30em;line-height:1.35}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:22px}
+.facts div{background:var(--panel);padding:10px 14px}
+.facts b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.facts span{font-size:15px;font-weight:600}
+.poster{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a;max-width:520px;justify-self:center;width:100%}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),380px));gap:28px;justify-content:center}.vids figure{margin:0}.vids video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;border:1px solid var(--line);display:block}.vids figcaption{display:grid;gap:2px;margin-top:10px}.vids b{font-family:Cinzel,serif;font-size:18px}
+.premise p{max-width:40em}
+.frame{margin-top:18px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);max-width:44em}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
+.sechead p{max-width:38em;margin:0}
+.fig{position:relative;height:560px;margin-top:10px}
+@media(max-width:620px){.fig{height:520px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .node{cursor:pointer}
+.fig .node:focus-visible circle.ring{stroke:var(--ink);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);justify-content:center;margin-top:6px}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:8px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px}
+tr.jump{cursor:pointer}tr.jump:hover td{background:var(--panel2)}
+.char{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px 44px;padding:40px 0;border-top:1px solid var(--line)}
+@media(max-width:900px){.char{grid-template-columns:minmax(0,1fr)}}
+.sheet{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#cfcac4}
+.sheet img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0 0;font-size:15px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sw span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px}
+.sw span::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--s);border:1px solid #fff3}
+.role{color:var(--c2);font-weight:600;margin:8px 0 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 28px;margin:16px 0}
+.cols ul{margin:0;padding-left:18px}.cols li{margin:2px 0}
+.lock{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.lock ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.lock li span{color:var(--mute)}
+.rule{margin-top:14px;padding:12px 16px;border-left:3px solid var(--red);background:#2a1512;border-radius:0 8px 8px 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 36px}
+.rules ul{margin:0;padding-left:18px}.rules li{margin:6px 0}
+.locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.loc{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.loc b{display:block;font-family:Cinzel,serif;font-size:18px;margin-bottom:4px}
+.arc{margin-top:30px}
+.arc h3{font-size:24px;margin-bottom:4px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.ep{all:unset;cursor:pointer;display:grid;gap:4px;padding:14px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);min-height:44px}
+.ep:hover,.ep:focus-visible{border-color:var(--rust2);outline:none}
+.ep .no{font-family:Cinzel,serif;font-size:14px;color:var(--mute)}
+.ep .t{font-family:Cinzel,serif;font-size:19px;line-height:1.2}
+.ep .w{font-size:13px;color:var(--mute)}
+.ep.ready .w{color:var(--rust2)}
+.ep.big{border-color:#6a3020}
+.lens{display:grid;gap:8px;margin-top:8px;max-width:720px}
+.lr{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.lr .bx{height:26px;background:var(--rust);border-radius:4px;width:var(--w);display:flex;align-items:center;padding-left:8px;color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--mute);font:inherit;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--ink)}
+.script{margin-top:18px}
+.script h3{margin-bottom:8px}
+.script .fact{font-size:17px;max-width:46em}
+.script td:first-child{white-space:nowrap;color:var(--mute);font-size:14px}
+.script td{font-size:15px}
+.script tr.part td{background:var(--panel2);color:var(--rust2);font-weight:600;font-size:13px;padding:6px 12px}
+.scroll{overflow-x:auto}
+dialog{max-width:min(680px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0}
+dialog::backdrop{background:#000b}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:20px 22px 0}
+.db{padding:6px 22px 22px}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:24px;flex:none}
+.x:hover,.x:focus-visible{background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn:hover,.btn:focus-visible{border-color:var(--rust2);outline:none}
+.btn.main{background:var(--rust);border-color:var(--rust);color:#fff}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="#top">The Provider</a><div class="links">
+<a href="#story">Story</a><a href="#videos">Videos</a><a href="#web">Who is who</a><a href="#characters">Characters</a><a href="#continuity">Continuity</a><a href="#locations">Locations</a><a href="#episodes">Episodes</a><a href="#scripts">Scripts</a></div></div></nav>
+
+<header class="band hero" id="top"><div class="wrap herogrid">
+<div>
+<p class="pre">Unsaid Stories presents · Season one production bible</p>
+<h1>The Provider</h1>
+<p class="tag">He gave everyone flashy gifts and sweet promises. One of his women gave him his last drink.</p>
+<p style="max-width:34em">Desmond Cole has a wife who funded his empire, a second family he has hidden for 17 years, an assistant waiting for Christmas, and his daughter’s best friend. Ninety days before the series begins, he is alive. Episode 1 opens on his body.</p>
+<div class="facts">
+<div><b>Genre</b><span>Betrayal drama, murder mystery</span></div>
+<div><b>Setting</b><span>Atlanta, GA</span></div>
+<div><b>Audience</b><span>United States and Canada</span></div>
+<div><b>Episodes</b><span>30, one a day</span></div>
+<div><b>Runtime</b><span>1:05 growing to 3:00</span></div>
+<div><b>Format</b><span>9:16 vertical, subtitled</span></div>
+</div>
+</div>
+<figure class="poster" style="margin:0"><img src="img/poster.jpg" alt="The Provider poster: Desmond in a navy suit beside Vivian, Tasha, Zara and Bree in profile. 4 women, 1 man. Coming soon."></figure>
+</div></header>
+
+<section class="band" id="story"><div class="wrap premise">
+<div class="sechead"><h2>The story</h2><p class="mute">An original drama. Every episode adds one new fact, and every episode quietly asks the same question: which woman did it?</p></div>
+<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 40px">
+<p>Vivian Cole built Vivian Naturals and used her own money to start her husband’s company. She loves him without question. In Episode 2 she signs her company over to him “out of love”.</p>
+<p>Across town, Tasha Reed has raised Desmond’s two secret children for 17 years. They call him “Uncle Dez” in public. Vivian unknowingly pays their private-school fees through her own scholarship foundation.</p>
+<p>At the office, his assistant Zara is promised marriage by Christmas, and records everything. At home, his daughter Jade brings her college roommate Bree, and Desmond slips Bree his card.</p>
+<p>The lies collide in Arc 2, Vivian takes back everything in Arc 3, and Desmond dies in a hotel suite after drinking the “vitality tonic” he has taken every night for years.</p>
+</div>
+<div class="frame"><b>Frame.</b> Episode 1 opens on Desmond dead in a hotel suite, a pink earring on the carpet. Detective Ruiz asks, “Which woman was with him?” Then: <i>90 days earlier</i>. Episode 28 catches up to that night, and Episode 30 names the killer.</div>
+</div></section>
+
+<section class="band alt" id="videos"><div class="wrap">
+<div class="sechead"><h2>Videos</h2><p class="mute">Work in progress from the edit. Both are 9:16 vertical, with sound.</p></div>
+<div class="vids">
+<figure><video controls playsinline preload="metadata" poster="video/teaser.jpg" src="video/teaser.mp4"></video><figcaption><b>Video teaser</b><span class="mute small">About 25 seconds</span></figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="video/episode-1-draft.jpg" src="video/episode-1-draft.mp4"></video><figcaption><b>Episode 1 draft: Thank You, Daddy</b><span class="mute small">About 1 minute · draft cut</span></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="web"><div class="wrap">
+<div class="sechead"><h2>Who is who to Desmond</h2><p class="mute">Ten characters, one man in the middle. Select anyone in the web or the table to open their character sheet.</p></div>
+<div class="fig"><svg id="websvg" role="img" aria-label="Relationship web with Desmond at the centre"></svg></div>
+<div class="legend"><span><i style="border-color:var(--ink)"></i>Marriage</span><span><i style="border-color:var(--red)"></i>Affair or secret partner</span><span><i style="border-color:var(--sky);border-top-style:dashed"></i>Parent and child</span><span><i style="border-color:var(--teal)"></i>Sister or best friend</span><span><i style="border-color:#a99;border-top-style:dotted"></i>Half-siblings</span><span><i style="border-color:#888;border-top-style:dashed"></i>The case</span></div>
+<div class="scroll" style="margin-top:30px"><table class="stack"><thead><tr><th>Character</th><th>Age</th><th>Who they are to Desmond</th><th>Secret</th></tr></thead><tbody id="reltable"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="characters"><div class="wrap">
+<div class="sechead"><h2>Character bible</h2><p class="mute">Every face is locked from the selected cast sheets below: close-up, outfit front and back. Attach the sheet to every video prompt the character appears in, so they look the same all season.</p></div>
+<div id="chars"></div>
+</div></section>
+
+<section class="band" id="continuity"><div class="wrap">
+<div class="sechead"><h2>Continuity rules</h2><p class="mute">Viewers will check these. They hold for every shot and every episode.</p></div>
+<div class="rules">
+<div><h4>Rules of the world</h4><ul>
+<li>Desmond and Vivian married 24 years ago. Jade is 21.</li>
+<li>Desmond met Tasha 17 years ago, when she was 21. Marcus is 16, Kiki is 12. Both kids know he is their father and call him “Uncle Dez” in public.</li>
+<li>Cole Development was started with Vivian’s money. In Episode 2 she gives Desmond power of attorney over Vivian Naturals.</li>
+<li>Desmond secretly enrolled his kids in Vivian’s scholarship foundation, so she pays their tuition without knowing.</li>
+<li>The Midtown townhouse is bought with money taken from Vivian Naturals. He promises it to Tasha, to Zara, and gives the keys to Bree.</li>
+<li>Bree is 22, a college senior, clearly an adult throughout.</li>
+<li>Desmond drinks a “vitality tonic” every night. Tasha has refilled his bottle for years. She starts adding something in Episode 26. He dies the night of Episode 28.</li>
+</ul></div>
+<div><h4>Look and image rules</h4><ul>
+<li>Look lock for every prompt: cinematic Atlanta drama, natural motivated lighting from real sources (windows, lamps, chandeliers), true-to-life colour, soft contrast, realistic skin texture, shallow depth of field, 9:16 vertical, 1080p.</li>
+<li>Never golden hour, golden glow, sunset haze or lens flare.</li>
+<li>Desmond’s tell: he twists his wedding ring every time he lies.</li>
+<li>Each named character appears only once in a frame. No look-alikes, and no over-the-shoulder shots between two characters.</li>
+<li>Every prompt opens with “Characters in this clip” and has a “Voices” line saying who speaks.</li>
+<li>Wardrobe is specific: fabric, print, layers, accessories. Never one colour head to toe.</li>
+<li>Intimacy is always implied: a closing door, a shirt on a chair. Children always in age-appropriate clothes and situations.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="locations"><div class="wrap">
+<div class="sechead"><h2>Locations</h2><p class="mute">Six sets, reused every time so the world stays the same.</p></div>
+<div class="locs" id="locs"></div>
+</div></section>
+
+<section class="band" id="episodes"><div class="wrap">
+<div class="sechead"><h2>Thirty episodes</h2><p class="mute">One a day for a month. Select an episode for its story and the characters in it. Episodes 1 to 6 have finished scripts; titles from Episode 7 on are working titles.</p></div>
+<h4>Episode lengths</h4>
+<div class="lens" id="lens"></div>
+<div id="arcs"></div>
+</div></section>
+
+<section class="band alt" id="scripts"><div class="wrap">
+<div class="sechead"><h2>Scripts</h2><p class="mute">The social cut of each finished episode: time, what we see, the spoken line or on-screen text, and the sound. Shot prompts and image sheets are kept with the production files.</p></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="script" class="script"></div>
+</div></section>
+
+<footer class="band"><p class="mute small" style="margin:0">Created and produced by Unsaid Stories · The Provider, season one</p><p style="margin:10px 0 0"><a class="btn" href="#top">Back to top</a></p></footer>
+
+<dialog id="epd" aria-labelledby="epdt"><div class="dh"><div><p class="mute small" id="epdn" style="margin:0"></p><h3 id="epdt"></h3></div><button class="x" id="epx" aria-label="Close">×</button></div><div class="db" id="epdb"></div></dialog>
+
+<script>
+{
+const C=[
+{id:"desmond",n:"Desmond Cole",i:"DC",age:52,c:"#22324f",c2:"#9fb6dc",short:"Main character",role:"The husband · The provider",occ:"Atlanta real estate developer, Cole Development",rel:"Husband to Vivian; father to Jade, and secretly to Marcus and Kiki; secretly with Tasha, Zara and Bree.",secret:"Built his company with his wife’s money; a second family for 17 years",
+p:["Charming, generous with gifts and sweet promises, and completely sure he can manage every life he keeps. He wants every woman, and he wants to look rich.","He kisses every woman on the forehead the same way, says “baby” to all of them, and promises each a future he never means to give."],
+w:[["Corporate look (cast sheet)",["Deep navy double-breasted suit with a subtle windowpane check","Pale-blue shirt, burgundy paisley silk tie and matching pocket square","Gold cufflinks, chunky gold watch, gold wedding band","Polished oxblood leather shoes"]],["Other looks",["Party: navy suit, white shirt open at the collar, black shoes","Home: cream cable-knit half-zip over a white tee, navy chinos, brown suede loafers"]]],
+sw:[["Navy","#22324f"],["Burgundy","#6e1e2a"],["Pale blue","#b9cde3"],["Gold","#c9a24a"]],
+L:{face:"Broad face, warm charming smile with something cold in the eyes",skin:"Deep brown",hair:"Shaved bald head; full salt-and-pepper beard, neatly trimmed",sig:"Gold watch and wedding band. Twists the ring when he lies",build:"Tall and broad-shouldered"},
+rule:"Desmond must be believable, not a cartoon villain. Viewers should understand why every woman falls for him."},
+{id:"vivian",n:"Vivian Cole",i:"VC",age:47,c:"#6b2a17",c2:"#e8a07c",short:"Wife",role:"The wife · Root for her",occ:"Founder of Vivian Naturals haircare",rel:"Desmond’s wife of 24 years and Jade’s mother. Unknowingly pays for Marcus and Kiki’s school.",secret:"Signs her company over to him “out of love”",
+p:["Elegant, warm and devoted. She believes a man should lead his home and takes her husband’s word over her sister’s eyes.","Her arc is the season’s spine: the trusting wife in Arc 1, the woman who finds out in Arc 2, and the woman who takes everything back in Arc 3."],
+w:[["Gala look (cast sheet)",["Floor-length rust-brown satin gown, draped off one shoulder","Bronze and gold beaded embroidery climbing the bodice and skirt","Long draped train","Gold hoop earrings, fine diamond necklace"]],["Other looks",["Morning: burgundy satin pussy-bow blouse, cream floral jacquard wide-leg trousers, gold reading glasses on a chain","Night: crimson silk-satin robe printed with blush and ivory peonies"]]],
+sw:[["Rust satin","#8a3b1f"],["Bronze","#a8743c"],["Burgundy","#6e1e2a"],["Ivory","#efe3cf"]],
+L:{face:"Elegant high cheekbones, warm trusting eyes",skin:"Deep brown",hair:"Short natural hair, silver-grey streaks",sig:"Gold hoop earrings",build:"Slim, graceful"},
+rule:"Vivian is never stupid. She is in love, and she chooses to believe. Her doubt grows slowly, one look at a time."},
+{id:"jade",n:"Jade Cole",i:"JC",age:21,c:"#7a5d12",c2:"#f2cf5a",short:"Daughter",role:"The daughter",occ:"College senior",rel:"Desmond and Vivian’s daughter. Bree’s best friend and roommate. Half-sister to Marcus and Kiki without knowing it.",secret:"None yet",
+p:["Bright, loyal and a daddy’s girl. She wants her father’s approval and sees him as the perfect man.","She treats Marcus like a little brother long before she learns he is one, and she is the one who runs the DNA test."],
+w:[["Everyday look (cast sheet)",["Oversized sunflower-yellow cropped bomber with cream ribbed cuffs, no lettering","White baby tee","High-waisted wide-leg light-wash jeans","Chunky white sneakers, small gold hoops, mini cream backpack"]]],
+sw:[["Sunflower","#f2c230"],["White","#f5f2ee"],["Light denim","#a9c1dc"],["Cream","#efe3cf"]],
+L:{face:"Warm open face, bright smile",skin:"Light brown",hair:"Long black box braids with small gold cuffs",sig:"Sunflower yellow in every look",build:"Slim, average height"}},
+{id:"tasha",n:"Tasha Reed",i:"TR",age:38,c:"#6a2a14",c2:"#d9774a",short:"Secret partner, 17 years",role:"The other woman · The quiet one",occ:"Nurse (scrubs only at work)",rel:"Desmond’s secret partner of 17 years and mother of Marcus and Kiki.",secret:"She is the killer, revealed in Episode 30",
+p:["Quiet, tired and patient. She rarely smiles and says little. She wants him to finally marry her.","She has kept and refilled Desmond’s tonic bottle for years. Every shot of her with that bottle plants the ending without giving it away."],
+w:[["Home look (cast sheet)",["Mud-cloth print head wrap in rust, cream and black","Oversized hand-knit terracotta cardigan with mismatched wooden buttons","Mustard ribbed tank top","Olive wide-leg cargo trousers, worn tan suede clogs","Beaded bracelets her daughter made, small wooden earrings"]]],
+sw:[["Terracotta","#b8532c"],["Mustard","#d2a03a"],["Olive","#6b6a3c"],["Mud cloth","#e9dcc6"]],
+L:{face:"High cheekbones, quiet tired eyes, rarely smiles",skin:"Dark",hair:"Always covered by a mud-cloth head wrap",sig:"Stack of colourful beaded bracelets on one wrist",build:"Petite and slim"},
+rule:"Tasha never looks guilty. Hold on her silent face; never give her a villain’s smile before Episode 30."},
+{id:"marcus",n:"Marcus Reed",i:"MR",age:16,c:"#1e2d4d",c2:"#8fa9dc",short:"Secret son",role:"The honest boy · Root for him",occ:"Prep-school student, on Vivian’s scholarship",rel:"Tasha and Desmond’s son. Knows Jade is his sister.",secret:"Knows Jade is his sister",
+p:["Serious, watchful and honest. He wants a real father in public, not an “Uncle Dez”.","He refuses Desmond’s gifts, almost tells Jade the truth in Episode 7, and in Episode 30 finds the tonic bottles in his mother’s kitchen."],
+w:[["School look (cast sheet)",["Navy prep-school blazer over a crisp white shirt","Khaki trousers","Brown leather loafers"]],["Home look",["Unzipped charcoal hoodie over a faded burgundy tee, grey joggers, worn white high-tops"]]],
+sw:[["Navy","#1e2d4d"],["White","#f5f2ee"],["Khaki","#c8b48e"],["Brown","#6b4a35"]],
+L:{face:"Serious, watchful face",skin:"Deep brown",hair:"Short fade",sig:"Round wire glasses",build:"Tall and lanky"}},
+{id:"kiki",n:"Kiki Reed",i:"KR",age:12,c:"#3a5a7a",c2:"#a9d3f2",short:"Secret daughter",role:"The girl who can’t keep the secret",occ:"Middle-school student, on Vivian’s scholarship",rel:"Tasha and Desmond’s daughter.",secret:"Can’t keep the secret",
+p:["Playful, loving and desperate for her daddy’s attention. Her “Thank you, Daddy” is the first crack in Desmond’s world.","In Episode 10 she calls him Daddy in front of Vivian."],
+w:[["Home look (cast sheet)",["Lavender and yellow tie-dye pyjama set with tiny white clouds","Fluffy pink slippers","Yellow scrunchies on her afro puffs","Half-finished beaded friendship bracelet"]],["Party look",["Sky-blue party dress with a white sash, white sneakers"]]],
+sw:[["Sky blue","#8fc4ea"],["Lavender","#c9b8e6"],["Yellow","#f2d24a"],["Pink","#f4b6c8"]],
+L:{face:"Round face, gap-toothed bright smile, playful eyes",skin:"Deep brown",hair:"Two big round afro puffs",sig:"Yellow scrunchies, beaded bracelet",build:"Small for her age"},
+rule:"Kiki is a child. Never responsible for the adults’ choices, always in age-appropriate clothes and situations."},
+{id:"zara",n:"Zara Hayes",i:"ZH",age:29,c:"#3a3530",c2:"#e8dcc8",short:"Assistant and lover",role:"The assistant · The one playing him",occ:"Desmond’s executive assistant at Cole Development",rel:"Desmond’s lover, promised he’ll leave Vivian by Christmas.",secret:"Records everything on her phone",
+p:["Polished, sharp and patient. She wants to become the next Mrs Cole.","She smiles and says “Then I’ll wait,” then stops the recording. For once, someone is playing Desmond. Unpaid, she sends her recordings to Vivian in Episode 25."],
+w:[["Office look (cast sheet)",["Fitted ivory tuxedo blazer dress, mid-thigh, black satin lapels and cuffs","Slim black patent belt","Layered pearl choker with a small gold clasp","Pointed black patent slingback heels, black glossy manicure"]]],
+sw:[["Ivory","#ece6da"],["Black satin","#0a0a0a"],["Pearl","#e8e2d6"],["Nude brown","#8a5a45"]],
+L:{face:"Sharp cheekbones, confident hooded eyes, nude-brown lip",skin:"Medium-deep brown",hair:"Sleek glossy black bob, side part",sig:"Pearl choker",build:"Slim, tall in heels"}},
+{id:"bree",n:"Brianna “Bree” Carter",i:"BC",age:22,c:"#7a1a4a",c2:"#ff7fbf",short:"Daughter’s best friend and lover",role:"The roommate · Debate her",occ:"College senior",rel:"Jade’s best friend and roommate. Dating her best friend’s father.",secret:"Dating her best friend’s father",
+p:["Fun, flirty and hungry for the soft life: money, bags, a car. She notices Desmond’s watch before she notices his smile.","She moves into the townhouse, leaves him when the money runs out, and leaves her pink earring in the hotel suite on the night he dies."],
+w:[["Everyday look (cast sheet)",["Hot-pink cropped faux-fur jacket over a white ribbed top","Baggy washed-grey cargo jeans","Pink tinted rimless sunglasses on her head","White platform sneakers, lime-green quilted shoulder bag, layered gold chains"]]],
+sw:[["Hot pink","#ff3fa0"],["Washed grey","#8b8f94"],["Lime","#b7d34a"],["Honey blonde","#d9b16a"]],
+L:{face:"Full glossy lips, long lashes",skin:"Medium-deep brown",hair:"Long honey-blonde body-wave wig",sig:"Pink sunglasses; pink crystal drop earrings",build:"Curvy"},
+rule:"Bree is 22, a college senior, and must always read as an adult."},
+{id:"denise",n:"Denise",i:"D",age:44,c:"#4a2440",c2:"#d79ac4",short:"Wife’s sister",role:"The voice of reason",occ:"Vivian’s younger sister",rel:"Vivian’s sister. Has never trusted Desmond.",secret:"None",
+p:["Outspoken, funny and protective. She says what the audience is shouting at the screen.","She begs Vivian not to sign in Episode 2, sees Desmond outside Tasha’s building in Episode 6, and decides to prove it."],
+w:[["Casual look (cast sheet)",["Oversized mustard-yellow teddy coat, worn open","Plum ribbed turtleneck","Dark-wash straight jeans, chunky cognac ankle boots","Tan leather tote, small gold huggie earrings"]],["Dressed-up look",["Plum velvet blazer over a mustard, teal and cream geometric blouse, cream wide-leg trousers, cognac bag"]]],
+sw:[["Mustard","#d2a03a"],["Plum","#5a2747"],["Dark denim","#2e3a50"],["Cognac","#8a4f2a"]],
+L:{face:"Round friendly face, sharp no-nonsense expression",skin:"Medium brown",hair:"Short dark-brown curls, side part",sig:"Tortoiseshell glasses",build:"Plump"}},
+{id:"ruiz",n:"Detective Ruiz",i:"R",age:50,c:"#4a4033",c2:"#cbb894",short:"Homicide detective",role:"The detective",occ:"Atlanta homicide detective (Episodes 1, 29 and 30)",rel:"Investigates Desmond’s death.",secret:"None",
+p:["Tired, patient and hard to fool. He wants the truth.","He opens the series with the question every episode keeps asking, and lines up the suspects in Episode 29."],
+w:[["Case look (cast sheet)",["Rumpled beige trench coat","Grey shirt, dark trousers, black shoes","Latex gloves at the crime scene","Police badge on his belt"]]],
+sw:[["Beige","#c8b48e"],["Grey","#6b6f74"],["Black","#1a1a1a"]],
+L:{face:"Thin, tired face, grey moustache",skin:"Light olive, Latino",hair:"Short grey hair",sig:"Grey moustache, beige trench",build:"Thin, average height"}}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+const byId=id=>C.find(c=>c.id===id);
+const first=id=>{const n=byId(id).n;return id==="bree"?"Bree":id==="ruiz"?"Ruiz":n.split(" ")[0]};
+const lst=([h,a])=>`<div><h4>${h}</h4><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+
+document.getElementById("chars").innerHTML=C.map((c,k)=>`<article class="char" id="${c.id}" style="--c:${c.c};--c2:${c.c2}">
+<div><div class="sheet"><img src="img/${c.id}.jpg" alt="Cast sheet for ${esc(c.n)}: face close-up, outfit front and back" loading="lazy"></div><p class="cap">${k+1} of 10 · Locked cast sheet</p>
+<dl class="meta"><dt>Age</dt><dd>${c.age}</dd><dt>Occupation</dt><dd>${c.occ}</dd><dt>Connection</dt><dd>${c.rel}</dd><dt>Secret</dt><dd>${c.secret}</dd></dl>
+<div class="lock"><h4>Locked identity</h4><ul><li><span>Face:</span> ${c.L.face}</li><li><span>Skin tone:</span> ${c.L.skin}</li><li><span>Hair:</span> ${c.L.hair}</li><li><span>Build:</span> ${c.L.build}</li><li><span>Signature detail:</span> ${c.L.sig}</li></ul></div></div>
+<div><h3>${c.n}</h3><p class="role">${c.role}</p>
+${c.p.map(x=>`<p>${x}</p>`).join("")}
+<div class="cols">${c.w.map(lst).join("")}</div>
+<h4>Signature colours</h4><div class="sw">${c.sw.map(([n,v])=>`<span style="--s:${v}">${n}</span>`).join("")}</div>
+${c.rule?`<div class="rule"><b>Character rule.</b> ${c.rule}</div>`:""}</div></article>`).join("");
+
+const rt=document.getElementById("reltable");
+rt.innerHTML=C.map(c=>`<tr class="jump" data-go="${c.id}"><td><span class="dot" style="background:${c.c2}"></span><a href="#${c.id}">${c.n}</a></td><td>${c.age}</td><td>${c.short}</td><td>${c.secret}</td></tr>`).join("");
+rt.addEventListener("click",e=>{const r=e.target.closest("tr");if(r&&e.target.tagName!=="A")location.hash=r.dataset.go});
+
+const s=document.getElementById("websvg");
+const P={desmond:[.5,.48],vivian:[.2,.2],denise:[.05,.5],jade:[.22,.84],bree:[.5,.94],zara:[.8,.12],tasha:[.88,.45],marcus:[.8,.86],kiki:[.97,.8],ruiz:[.5,.04]};
+const E=[["desmond","vivian","var(--ink)","",3],["desmond","tasha","var(--red)","",2],["desmond","zara","var(--red)","",2],["desmond","bree","var(--red)","",2],["desmond","jade","var(--sky)","6 5",2],["desmond","marcus","var(--sky)","6 5",2],["desmond","kiki","var(--sky)","6 5",2],["vivian","jade","var(--sky)","6 5",2],["tasha","marcus","var(--sky)","6 5",2],["tasha","kiki","var(--sky)","6 5",2],["vivian","denise","var(--teal)","",2],["jade","bree","var(--teal)","",2],["jade","marcus","#c9a0a0","2 5",2],["ruiz","desmond","#888","7 6",2]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const nar=W<620,m=nar?40:80;
+const xy=id=>[m+P[id][0]*(W-2*m),40+P[id][1]*(H-120)];
+let o=E.map(([a,b,col,d,w])=>{const[x1,y1]=xy(a),[x2,y2]=xy(b);const mx=(x1+x2)/2+(y2-y1)*.08,my=(y1+y2)/2-(x2-x1)*.08;return`<path d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${d}" opacity=".85"/>`}).join("");
+o+=C.map(c=>{const[x,y]=xy(c.id),K=c.id==="desmond",r=K?(nar?36:50):(nar?22:30);const lx=Math.min(Math.max(x,50),W-50);
+return`<g class="node" tabindex="0" role="link" data-go="${c.id}" aria-label="${esc(c.n)}"><circle r="${r+6}" cx="${x}" cy="${y}" fill="${c.c}" opacity=".35"/><circle class="ring" r="${r}" cx="${x}" cy="${y}" fill="${c.c}" stroke="${c.c2}" stroke-width="2"/><clipPath id="cp-${c.id}"><circle r="${r-2}" cx="${x}" cy="${y}"/></clipPath><image href="img/${c.id}-face.jpg" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#cp-${c.id})" preserveAspectRatio="xMidYMid slice"/><text x="${lx}" y="${y+r+19}" text-anchor="middle" fill="var(--ink)" font-size="${nar?13:15}" font-weight="600">${esc(first(c.id))}</text>${nar?"":`<text x="${lx}" y="${y+r+37}" text-anchor="middle" fill="var(--mute)" font-size="13">${esc(c.short)}, ${c.age}</text>`}</g>`}).join("");
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const go=e=>{const g=e.target.closest(".node");if(g)location.hash=g.dataset.go};
+s.addEventListener("click",go);s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}});
+
+const LOC=[["Cole mansion, Buckhead","Double-height living room, cream sofas, crystal chandelier, the family portrait on the wall, a glass dining table."],["Cole Development office","Desmond’s glass corner office high over downtown Atlanta. Dark walnut desk, black leather chair, an abstract painting in deep reds and charcoal."],["Tasha’s apartment","Small, clean two-bedroom across town. Mustard velvet couch with a rust crochet throw, kids’ drawings on the fridge, a shelf of small brown bottles."],["The Midtown townhouse","Brand-new, white walls, mostly empty, one big bed upstairs."],["Hotel suite, downtown","Dim, one bedside lamp, city lights through the window, cold blue tint. Where Desmond dies."],["Police interview room","Bare table, one bulb. Episodes 29 and 30 only."]];
+document.getElementById("locs").innerHTML=LOC.map(([a,b])=>`<div class="loc"><b>${a}</b><span class="mute small">${b}</span></div>`).join("");
+
+const LEN=[["Eps 1–5","1:05",65],["Eps 6–10","1:30",90],["Eps 11–29","2:00",120],["Ep 30","3:00",180]];
+document.getElementById("lens").innerHTML=LEN.map(([a,b,v])=>`<div class="lr"><span class="mute">${a}</span><div class="bx" style="--w:${(v/180*100).toFixed(1)}%">${b}</div></div>`).join("")+`<p class="small mute" style="margin:4px 0 0">Each episode includes a free 5-second “Previously on”, a 3-second title card and a 5-second end card made in CapCut.</p>`;
+
+const EP=[
+["Thank You, Daddy","Cold open: Desmond dead in a hotel suite, a pink earring on the carpet. Detective Ruiz: “Which woman was with him?” Rewind 90 days: at their anniversary party, Vivian hands scholarship awards to two kids. When she turns away, little Kiki whispers “Thank you, Daddy.” Desmond hushes her. Vivian smiles on, unaware.",["desmond","vivian","kiki","marcus","ruiz"],1],
+["The Signature","Vivian signs power of attorney over her company to Desmond: “A man should lead his home.” Denise begs her not to. That night he drives straight across town.",["desmond","vivian","denise","tasha","kiki"]],
+["The Other House","Tasha’s apartment: the second family. Desmond hands the kids new phones and Tasha cash. His rule: “Never call me Daddy in that house.”",["desmond","tasha","marcus","kiki"]],
+["The Assistant","At the office, Desmond tells Zara he’ll leave Vivian by Christmas. Zara smiles: “Then I’ll wait.” She has been recording him.",["desmond","zara"]],
+["The Roommate","Jade comes home with her best friend Bree. Desmond’s eyes linger. Bree notices his watch. As they leave, he slips her his card.",["desmond","jade","bree"],1],
+["What Denise Saw","Denise sees Desmond go into a woman’s building across town. Vivian refuses to believe her: “My husband is not that kind of man.”",["denise","vivian","desmond","tasha"]],
+["The Family Portrait","Scholarship dinner at the mansion. Jade treats Marcus like a little brother. Marcus stares at the family portrait and almost tells her. Desmond grips his shoulder.",["jade","marcus","desmond","vivian"]],
+["The Shopping Trip","Bree says yes to a “shopping trip”. She comes back with a bag Jade knows costs $8,000.",["bree","jade","desmond"]],
+["The Receipt","Zara finds a jewellery receipt that isn’t for her. She knows there’s another woman.",["zara","desmond"]],
+["She Calls Every Man Daddy","Kiki calls Desmond “Daddy” in front of Vivian. He laughs: “She calls every man Daddy.” Hold on Vivian’s face: doubt, for the first time.",["kiki","vivian","desmond"],1],
+["Father Unknown","Vivian quietly pulls the scholarship files. Both kids’ birth certificates: father’s name blank.",["vivian"]],
+["The Townhouse","Desmond buys the Midtown townhouse with Vivian’s company money and shows it to Tasha: “This is for you and the kids.”",["desmond","tasha"]],
+["Same Keys","He shows the same townhouse to Zara: “Our home, after the divorce.”",["desmond","zara"]],
+["Old Like My Dad","Jade teases Bree about her new car: “Your sugar daddy better not be old like my dad.” Bree freezes.",["jade","bree"]],
+["Who Are You?","Zara walks into the townhouse with her key and finds Bree in Desmond’s shirt. “Who are you?” “Who are YOU?”",["zara","bree"],1],
+["Half a Million","Zara blackmails Desmond: $500,000, or Vivian gets the recordings.",["zara","desmond"]],
+["On His Knees","Vivian’s accountant finds $3 million missing. Desmond kneels, cries and blames a partner. Vivian forgives him.",["vivian","desmond"]],
+["You Are Nothing","Tasha goes to “her” townhouse and finds Bree living there. Desmond dismisses her: “Without me, you are nothing.” Hold on Tasha’s silent face.",["tasha","bree","desmond"]],
+["Your Father Is My Father","Marcus tells Jade the truth. She slaps him and walks out.",["marcus","jade"]],
+["The Match","Jade secretly does a sibling DNA test with Marcus. It’s a match. She tells her mother. Vivian collapses.",["jade","marcus","vivian"],1],
+["He Told Me You Were Crazy","Vivian goes to Tasha’s apartment. No fight: “He told me you were crazy.” “He told me the same about you.” Both see the lies.",["vivian","tasha"]],
+["Frozen","Vivian revokes the power of attorney and freezes every account. The comeback begins.",["vivian","desmond"]],
+["On the Lawn","Vivian puts Desmond’s things out on the lawn. He moves into the townhouse with Bree.",["vivian","desmond","bree"]],
+["He Is My Father","Jade learns Bree is the girl. “He is my FATHER!” The friendship ends.",["jade","bree"],1],
+["The Recordings","Zara, unpaid, sends her recordings to Vivian. Vivian files for divorce and takes back her company. Desmond is broke.",["zara","vivian","desmond"]],
+["His Tonic","Desmond crawls back to Tasha and finally promises marriage. She smiles sweetly and hands him his tonic bottle, refilled.",["desmond","tasha"]],
+["Nothing Left","With no money left, Bree leaves him. He books a hotel suite to win her back.",["bree","desmond"]],
+["The Last Drink","The hotel night: Bree comes, they fight, she storms out without her earring. He drinks his tonic and clutches his chest. The story catches up to Episode 1.",["desmond","bree"]],
+["The Suspects","Morning. Ruiz lines up the suspects: Bree (on the hotel camera), Zara (the blackmail), Vivian (the divorce and his life insurance). Vivian is arrested.",["ruiz","bree","zara","vivian"]],
+["Seventeen Years","Marcus finds the tonic bottles in his mother’s kitchen. Tasha, calm: “Seventeen years I took his trash. I gave him his medicine every night.” Vivian is freed. Last shot: Marcus holding the bottle. Does he tell the detective?",["marcus","tasha","ruiz","vivian"],1]];
+const S=[{"n": 1, "t": "Thank You, Daddy", "len": "58 seconds (social cut) · 9:16 · English, burned-in subtitles", "fact": "", "rows": [["0–3s", "Hotel suite, night. A man's hand hangs off the bed: gold watch, wedding ring. A small brown tonic bottle lies tipped over on the nightstand.", "Text overlay: **WHO KILLED HIM?**", "A phone buzzing, unanswered. No music."], ["3–7s", "A pink crystal earring on the carpet. A gloved hand picks it up. Detective Ruiz studies it.", "**RUIZ:** \"Which woman was with him?\"", "Camera shutter clicks, police radio murmur."], ["7–9s", "Cut to black.", "Text: **90 DAYS EARLIER**", "Rewind whoosh, then party jazz fades in."], ["9–15s", "Cole mansion, anniversary party. Desmond raises a champagne glass, arm around Vivian.", "**DESMOND:** \"To my wife. My only love.\"", "Light applause, glasses clinking."], ["15–19s", "Close on Vivian, glowing, eyes wet with happy tears.", "**VIVIAN:** \"Twenty-four years, baby.\"", "—"], ["19–25s", "Vivian hands ivory envelopes to Marcus and Kiki.", "**VIVIAN:** \"My scholarship kids. So proud of you.\"", "Soft \"aww\" from guests."], ["25–28s", "Kiki hugs Vivian tight. Vivian turns away to greet guests.", "—", "—"], ["28–34s", "Kiki runs to Desmond and tugs his sleeve, grinning.", "**KIKI** (whisper): \"Thank you, Daddy.\"", "Music cuts out. Silence."], ["34–38s", "Desmond freezes. Finger to his lips, eyes dart to Vivian. He twists his wedding ring.", "**DESMOND** (low): \"Shh. It's Uncle Dez. Remember?\"", "A single low heartbeat thud."], ["38–42s", "Marcus watches from the side, jaw tight, then looks up at the big Cole family portrait on the wall.", "—", "—"], ["42–48s", "Across the room, Vivian laughs and lifts her glass to Desmond, completely unaware. Hold on her smile.", "—", "Party sound slowly returns, muffled."], ["48–55s", "Desmond lifts his glass back with a perfect smile. His phone buzzes in his pocket. He glances down and smirks.", "Text: **90 days. 4 women. One of them would kill him.**", "Phone buzz. Strings rise."], ["55–58s", "End card on black.", "**THE PROVIDER** · *To be continued* · **Episode 2 tomorrow**", "Sting."]], "why": "the body is the 2-second hook, the earring makes people guess \"which woman\", and the real shock (Vivian is paying for his secret kids) lands on faces, not words. One new fact only."}, {"n": 2, "t": "The Signature", "len": "65 seconds (5s \"Previously on\" reused from Episode 1, then two 30-second parts) · 9:16 · English, burned-in subtitles", "fact": "Vivian hands Desmond control of her company, and he takes it straight to his other family.", "rows": [["0–5s", "**Previously on:** reuse Episode 1 shots 08–09 (Kiki whispers, Desmond hushes her).", "Text: **Previously on THE PROVIDER** · KIKI: \"Thank you, Daddy.\" · DESMOND: \"Shh. It's Uncle Dez.\"", "Heartbeat thud."], ["5–8s", "Black.", "Text: **EPISODE 2** / **THE SIGNATURE**", "Sting."], ["8–14s", "Mansion, morning. At the glass dining table Desmond slides a black folder and a pen to Vivian, then kisses her hand.", "**DESMOND:** \"Just sign, baby. So I can protect us.\"", "Soft piano, coffee cups."], ["14–18s", "Vivian smiles and picks up the pen.", "**VIVIAN:** \"Anything for you.\"", "—"], ["18–24s", "Denise strides in and grabs Vivian's wrist.", "**DENISE:** \"Viv, that's your whole company!\"", "Piano stops."], ["24–30s", "Vivian gently pulls her wrist free.", "**VIVIAN:** \"A man should lead his home.\"", "—"], ["30–35s", "Denise glares at Desmond. He smiles back coldly and twists his wedding ring.", "—", "Low pulse starts."], ["35–40s", "Extreme close-up: the pen signs. The page is a blur.", "—", "Pen scratch, heartbeat."], ["40–45s", "Desmond takes the folder from Vivian's hands, holds it at his side and kisses her forehead. Behind her, Denise shakes her head.", "**DESMOND:** \"You won't regret this.\"", "—"], ["45–50s", "Night. A black sedan rolls out of the mansion gate.", "Text: **THAT NIGHT**", "Engine, gate closing."], ["50–56s", "In the car, Desmond on the phone, smiling.", "**DESMOND:** \"It's done. I'm coming home, baby.\"", "Tense strings."], ["56–61s", "An apartment door across town opens a crack: a woman's eye, a chunky terracotta knit sleeve with a stack of beaded bracelets. Then Kiki's face pops into the gap under her mother's arm.", "**KIKI:** \"Mommy! Daddy's here!\" (a little girl's voice) · Text: **Home?**", "Door creak."], ["61–65s", "End card.", "**THE PROVIDER** · *To be continued* · **Episode 3 tomorrow**", "Sting."]], "why": "the recap hooks anyone who missed Episode 1, the rage beat is Vivian ignoring her sister, and the cliffhanger (\"I'm coming home\") points to the second family without showing it yet. That's Episode 3."}, {"n": 3, "t": "The Other House", "len": "65 seconds (5s \"Previously on\" reused from Episode 2, then two 30-second parts) · 9:16 · English, burned-in subtitles", "fact": "Desmond has had a second family for 17 years, and the kids are trained to call him \"Uncle\" in public.", "rows": [["0–5s", "**Previously on:** reuse Episode 2 shots 10–11 (Desmond on the phone, the door opening, Kiki shouting).", "Text: **Previously on THE PROVIDER** · DESMOND: \"I'm coming home, baby.\" · KIKI: \"Mommy! Daddy's here!\"", "Door creak."], ["5–8s", "Black.", "Text: **EPISODE 3** / **THE OTHER HOUSE**", "Sting."], ["8–14s", "Tasha opens the door fully. Desmond walks in, still holding Vivian's black folder, and drops it on the couch. Kiki hugs his waist.", "**DESMOND:** \"There's my baby girl.\"", "Homey guitar."], ["14–19s", "Marcus at the small kitchen table with homework. He looks up and doesn't get up.", "**MARCUS** (flat): \"Hey… Uncle Dez.\"", "—"], ["19–25s", "Desmond pulls two white phone boxes from a shopping bag. Kiki squeals.", "**DESMOND:** \"Latest ones. Only the best for mine.\"", "Kiki squeals."], ["25–30s", "In the kitchen, Tasha takes a brown bottle from the shelf and pours a small glass.", "**TASHA** (quiet): \"Your tonic.\"", "Liquid pouring."], ["30–35s", "Desmond slips a fold of cash into Tasha's hand and kisses her cheek. She looks at the money, not at him.", "**DESMOND:** \"For the rent, baby.\"", "—"], ["35–41s", "On the couch, Kiki holds up her new phone, beaming. Vivian's folder lies beside Desmond.", "**KIKI:** \"Daddy, can I show Miss Vivian my new phone?\"", "Guitar stops."], ["41–46s", "Desmond's smile vanishes. He takes her wrist gently, dead serious.", "**DESMOND:** \"In that house, I'm Uncle Dez. Never Daddy.\"", "Low hum."], ["46–50s", "Close-up of Kiki, lip trembling. She nods.", "**KIKI** (small): \"Okay… Uncle Dez.\"", "—"], ["50–54s", "Marcus alone. His phone box sits in front of him, unopened. He slides it away.", "—", "Box taps the table."], ["54–60s", "Tasha alone in the kitchen doorway, the brown bottle in her hand, watching him without a word.", "Text: **17 years. Still his secret.**", "Clock ticking."], ["60–65s", "End card.", "**THE PROVIDER** · *To be continued* · **Episode 4 tomorrow**", "Sting."]], "why": "viewers finally meet the second family. The rage beat is a grown man teaching his little girl to deny him, and the bottle in Tasha's hand quietly plants the ending without giving it away."}, {"n": 4, "t": "The Assistant", "len": "65 seconds (5s \"Previously on\" reused from Episode 3, then two 30-second parts) · 9:16 · English, burned-in subtitles", "fact": "Desmond is also sleeping with his assistant Zara and has promised to leave Vivian by Christmas. Zara is secretly recording him.", "rows": [["0–5s", "**Previously on:** reuse Episode 3 shots 08–09 (Desmond goes cold, Kiki's lip trembles).", "Text: **Previously on THE PROVIDER** · DESMOND: \"In that house, I'm Uncle Dez. Never Daddy.\"", "Low hum."], ["5–8s", "Black.", "Text: **EPISODE 4** / **THE ASSISTANT**", "Sting."], ["8–13s", "Morning. Desmond alone at his desk in a glass office high over Atlanta. Vivian's black folder lies on the desk. He leans back, smug.", "—", "City hum."], ["13–18s", "Zara walks in through the glass door carrying one coffee cup.", "**ZARA:** \"Morning, boss.\"", "Heels on the floor, sultry bass."], ["18–24s", "She sets the coffee on the desk and perches on the desk edge beside him. He taps the black folder.", "**DESMOND:** \"Her company is mine now.\"", "—"], ["24–30s", "Close-up of Zara, one eyebrow raised.", "**ZARA:** \"And when do I get mine?\"", "—"], ["30–35s", "Close-up of Desmond twisting his wedding ring.", "**DESMOND:** \"By Christmas, I leave her. I promise.\"", "—"], ["35–40s", "Close-up of Zara, a soft smile.", "**ZARA:** \"Then I'll wait.\"", "—"], ["40–45s", "Desmond kisses her forehead (just like he kisses Vivian), picks up the folder and walks out.", "—", "Door swings shut."], ["45–52s", "Zara alone. Her smile drops. She takes her phone from her blazer pocket: the screen shows a red record button and a moving sound wave. She taps stop.", "—", "Music cuts. A soft beep."], ["52–60s", "Close-up of Zara's cold smirk.", "**ZARA** (whisper): \"Merry Christmas, Desmond.\" · Text: **He's not the only one with secrets.**", "Clock ticking."], ["60–65s", "End card.", "**THE PROVIDER** · *To be continued* · **Episode 5 tomorrow**", "Sting."]], "why": "viewers meet the second mistress, and the forehead kiss echoes Episode 2, so they see he does the same thing to every woman. The recording is the twist: for once, someone is playing him."}, {"n": 5, "t": "The Roommate", "len": "65 seconds finished. **You generate 52 seconds** (Part A 27s + Part B 25s). The \"Previously on\", title card and end card are made free in CapCut. · 9:16 · English, burned-in subtitles", "fact": "Desmond is drawn to his daughter's best friend Bree (22, a college senior), and she's drawn to his money.", "rows": [["0–5s", "**Previously on:** reuse Episode 4 shots 09–10 (Zara stops the recording and smirks).", "Text: **Previously on THE PROVIDER** · ZARA: \"Merry Christmas, Desmond.\"", "Clock ticking."], ["5–8s", "Black title card.", "**EPISODE 5** / **THE ROOMMATE**", "Sting."], ["8–13s", "Daytime. Jade bursts through the mansion's front door pulling a carry-on suitcase.", "**JADE:** \"Daddy! I'm home!\"", "Happy pop-soul."], ["13–18s", "Desmond walks into the living room, arms wide.", "**DESMOND:** \"There's my princess!\"", "—"], ["18–23s", "Jade hugs him tight, then turns toward the door.", "**JADE:** \"Dad, this is Bree. My roommate.\"", "—"], ["23–29s", "Bree in the doorway pushes her pink sunglasses up and smiles.", "**BREE:** \"Hi, Mr. Cole. Nice house.\"", "Music slides into a slow bass."], ["29–35s", "Close-up of Desmond. His smile changes. His eyes stay on her a beat too long.", "—", "Bass."], ["35–40s", "Bree's eyes drop to his wrist, then a close-up of the gold watch.", "—", "Soft tick."], ["40–45s", "Jade grabs Bree's hand and pulls her toward the hallway.", "**JADE:** \"Come on, I'll show you my room!\"", "—"], ["45–51s", "Bree, last to go, passes Desmond. He slips a black card into her hand.", "**DESMOND** (low): \"If you ever need anything.\"", "—"], ["51–56s", "Bree alone looks at the card, smiles slowly, and slides it into her back pocket.", "—", "—"], ["56–60s", "Desmond alone, twisting his wedding ring, smirking.", "Text: **His daughter's best friend.**", "Heartbeat."], ["60–65s", "End card.", "**THE PROVIDER** · *To be continued* · **Episode 6 tomorrow**", "Sting."]], "why": "\"Daddy! I'm home!\" echoes Kiki's \"Daddy\", but this daughter is the one he shows off. The rage beat is a father hitting on his own child's best friend inside his own house, and it lands on his face and the card, with nothing explicit."}, {"n": 6, "t": "What Denise Saw", "len": "1:31 finished. **You generate 78 seconds** (Part A 26s + Part B 26s + Part C 26s). \"Previously on\" (5s), title card (3s) and end card (5s) are made free in CapCut. · 9:16 · English, burned-in subtitles", "fact": "Denise sees Desmond go into a woman's apartment across town. Vivian refuses to believe her.", "rows": [["0–5s", "**Previously on:** reuse Episode 5 shots 09 and 11 (the card hand-off, Desmond's smirk).", "Text: **Previously on THE PROVIDER** · DESMOND: \"If you ever need anything.\"", "Heartbeat."], ["5–8s", "Black title card.", "**EPISODE 6** / **WHAT DENISE SAW**", "Sting."], ["**PART A**", "", "", ""], ["8–13s", "Evening, across town. Denise alone in her parked car, bobbing her head to the radio, sipping from a travel mug.", "—", "R&B on the radio."], ["13–18s", "Through her windshield: a black sedan parks outside a modest brick apartment building. Desmond gets out with two grocery bags.", "—", "Car door."], ["18–23s", "Denise freezes, the mug halfway to her mouth.", "**DENISE:** \"Dez…?\"", "Radio cuts off."], ["23–29s", "At the building door, a woman's hand with beaded bracelets pulls Desmond inside by his tie. He's grinning.", "—", "Door shuts."], ["29–34s", "Denise lifts her phone to film, but the door is already shut.", "**DENISE:** \"Oh, you dirty dog.\"", "—"], ["**PART B**", "", "", ""], ["34–39s", "Next morning, the mansion dining room. Vivian alone with tea, calm.", "—", "Quiet piano."], ["39–44s", "Denise rushes in, still in last night's coat.", "**DENISE:** \"Viv. I saw Desmond last night.\"", "—"], ["44–50s", "Vivian smiles, unbothered.", "**VIVIAN:** \"At the office? He works late.\"", "—"], ["50–55s", "Denise, dead serious.", "**DENISE:** \"Across town. A woman pulled him inside.\"", "Piano stops."], ["55–60s", "Hold on Vivian. Her smile freezes. Silence.", "—", "Silence."], ["**PART C**", "", "", ""], ["60–65s", "Vivian stands, cold.", "**VIVIAN:** \"My husband is not that kind of man.\"", "—"], ["65–71s", "Vivian calls him, phone to her ear.", "**VIVIAN:** \"Baby, where were you last night?\"", "Ringing, tense strings."], ["71–77s", "Desmond in his office on the phone, twisting his ring.", "**DESMOND:** \"At the office, baby. Working for us.\"", "—"], ["77–81s", "Vivian hangs up and looks at Denise, smug.", "**VIVIAN:** \"See? Working.\"", "—"], ["81–86s", "Denise grabs her bag, jaw set.", "**DENISE:** \"Then I'll prove it.\" · Text: **Denise isn't done.**", "Strings rise."], ["86–91s", "End card.", "**THE PROVIDER** · *To be continued* · **Episode 7 tomorrow**", "Sting."]], "why": "viewers finally get someone on their side. The rage beat is Vivian taking his lie over her sister's eyes, and the ring twist on the phone tells viewers he's lying even though Vivian can't see it. It ends on a choice: Denise decides to prove it."}];
+const ARCS=[["Arc 1: The secrets","Episodes 1–10 · We meet every lie.",0,10],["Arc 2: The cracks","Episodes 11–20 · The lies collide.",10,20],["Arc 3: The reckoning","Episodes 21–30 · Vivian takes it all back, and someone takes his life.",20,30]];
+const has=n=>S.some(x=>x.n===n);
+document.getElementById("arcs").innerHTML=ARCS.map(([h,p,a,b])=>`<div class="arc"><h3>${h}</h3><p class="mute small" style="margin:0">${p}</p><div class="eps">${EP.slice(a,b).map((e,j)=>{const n=a+j+1;return`<button class="ep${has(n)?" ready":""}${e[3]?" big":""}" data-ep="${n}"><span class="no">Episode ${n}</span><span class="t">${e[0]}</span><span class="w">${has(n)?"Script ready":"Outline · working title"}${e[3]?" · big turn":""}</span><span class="small mute">${e[2].map(first).join(", ")}</span></button>`}).join("")}</div></div>`).join("");
+
+const dlg=document.getElementById("epd");
+const open=n=>{const e=EP[n-1];if(!e)return;document.getElementById("epdn").textContent=`Episode ${n} of 30${e[3]?" · big turn":""}`;document.getElementById("epdt").textContent=e[0];
+document.getElementById("epdb").innerHTML=`<p>${esc(e[1])}</p><p class="small"><span class="mute">Characters: </span>${e[2].map(id=>`<a href="#${id}">${esc(byId(id).n)}</a>`).join(", ")}</p>${has(n)?`<p><a class="btn main" href="#script-${n}">Read the Episode ${n} script</a></p>`:`<p class="small mute">The script, shot list and prompts will be added when this episode is written.</p>`}<div class="dnav"><button class="btn" data-n="${n-1}" ${n===1?"hidden":""}>Previous episode</button><button class="btn" data-n="${n+1}" ${n===30?"hidden":""}>Next episode</button></div>`;
+if(!dlg.open)dlg.showModal()};
+document.getElementById("arcs").addEventListener("click",e=>{const b=e.target.closest(".ep");if(b)location.hash="ep-"+b.dataset.ep});
+dlg.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b){location.hash="ep-"+b.dataset.n;return}const a=e.target.closest("a[href^='#']");if(a)dlg.close();if(e.target===dlg)dlg.close()});
+document.getElementById("epx").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("close",()=>{if(/^#ep-\d+$/.test(location.hash))history.replaceState(null,"","#episodes")});
+
+const tabs=document.getElementById("tabs"),box=document.getElementById("script");
+tabs.innerHTML=S.map(x=>`<button role="tab" id="tab-${x.n}" data-s="${x.n}" aria-selected="false">Ep ${x.n} · ${esc(x.t)}</button>`).join("");
+const show=n=>{const x=S.find(y=>y.n===n)||S[0];tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.s===x.n));
+box.innerHTML=`<h3>Episode ${x.n}: ${esc(x.t)}</h3><p class="mute small">${md(x.len)}</p>${x.fact?`<p class="fact"><b>New fact:</b> ${md(x.fact)}</p>`:""}<div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>On screen</th><th>Line or text</th><th>Sound</th></tr></thead><tbody>${x.rows.map(r=>/^\*\*PART/.test(r[0])?`<tr class="part"><td colspan="4">${md(r[0]).replace(/<\/?b>/g,"")}</td></tr>`:`<tr><td>${md(r[0])}</td><td>${md(r[1])}</td><td>${md(r[2]==="—"?"":r[2])}</td><td>${md(r[3]==="—"?"":r[3])}</td></tr>`).join("")}</tbody></table></div>${x.why?`<div class="rule" style="border-color:var(--rust)"><b>Why it works.</b> ${md(x.why)}</div>`:""}<div class="dnav"><button class="btn" data-go="${x.n-1}" ${x.n===S[0].n?"hidden":""}>Previous script</button><button class="btn" data-go="${x.n+1}" ${x.n===S[S.length-1].n?"hidden":""}>Next script</button></div>`};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)location.hash="script-"+b.dataset.s});
+box.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)location.hash="script-"+b.dataset.go});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const cur=+tabs.querySelector("[aria-selected=true]").dataset.s,nx=cur+(e.key==="ArrowRight"?1:-1);if(has(nx)){location.hash="script-"+nx;document.getElementById("tab-"+nx).focus()}});
+show(1);
+
+const route=()=>{const h=location.hash;let m=h.match(/^#ep-(\d+)$/);if(m)return open(+m[1]);m=h.match(/^#script-(\d+)$/);if(m){show(+m[1]);document.getElementById("scripts").scrollIntoView()}};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
